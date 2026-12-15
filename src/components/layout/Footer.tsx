@@ -1,8 +1,13 @@
+"use client";
+
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { personalInfo, studio } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { tr } = useLang();
+  const f = tr.footer;
 
   return (
     <footer className="border-t border-white/[0.07] bg-[#07070e]">
@@ -32,13 +37,13 @@ export function Footer() {
 
           {/* Nav */}
           <div className="flex flex-col gap-3">
-            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Navegação</h3>
+            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{f.nav_title}</h3>
             <ul className="flex flex-col gap-2.5">
               {[
-                ["/studio", "Estúdio"],
-                ["/studio#trabalhos", "Projetos"],
-                ["/luiza", "Currículo"],
-                ["/studio#contato", "Contato"],
+                ["/studio", f.links.studio],
+                ["/studio#trabalhos", f.links.projects],
+                ["/luiza", f.links.curriculum],
+                ["/studio#contato", f.links.contact],
               ].map(([href, label]) => (
                 <li key={href}>
                   <a
@@ -54,7 +59,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="flex flex-col gap-3">
-            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Contato</h3>
+            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{f.contact_title}</h3>
             <ul className="flex flex-col gap-3">
               <li>
                 <a
@@ -93,7 +98,7 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-slate-700 text-xs">
-            © {year} Tuiza Studio. Todos os direitos reservados.
+            © {year} Tuiza Studio. {f.rights}
           </p>
           <p className="text-slate-700 text-xs">
             Luiza Marlene Oliveira Dias · Founder & Software Engineer
