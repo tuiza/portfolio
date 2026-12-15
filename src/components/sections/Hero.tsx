@@ -3,11 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, MapPin } from "lucide-react";
 import { personalInfo, studio } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 type HeroVariant = "personal" | "studio";
 
 export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
   const isPersonal = variant === "personal";
+  const { tr } = useLang();
 
   return (
     <section
@@ -42,13 +44,33 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
               className="flex items-center gap-3"
             >
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-violet-500/25 bg-violet-500/8 text-violet-300 text-xs font-medium tracking-wide">
-                {isPersonal ? "✦ Portfólio" : "✦ Tuiza Studio"}
+                {isPersonal ? tr.hero.badge_personal : tr.hero.badge_studio}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Aceitando projetos
+                {tr.hero.available}
               </span>
             </motion.div>
+
+            {/* Contextual bridge — only on personal page */}
+            {isPersonal && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+              >
+                <a
+                  href="/studio"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors group"
+                >
+                  {tr.hero.founder_link}
+                  <span className="text-slate-400 font-medium group-hover:text-violet-300 transition-colors">
+                    Tuiza Studio
+                  </span>
+                  <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </motion.div>
+            )}
 
             {/* Headline */}
             <motion.div
@@ -65,7 +87,7 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
                     <span className="text-gradient">Marlene</span>
                   </h1>
                   <p className="text-slate-400 text-lg font-normal mt-3">
-                    Founder & Software Engineer
+                    {tr.hero.personal_subtitle}
                   </p>
                 </>
               ) : (
@@ -76,7 +98,7 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
                     <span className="text-gradient">Studio</span>
                   </h1>
                   <p className="text-slate-400 text-lg font-normal mt-3">
-                    Estúdio independente de software
+                    {tr.hero.studio_subtitle}
                   </p>
                 </>
               )}
@@ -121,31 +143,31 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
               {isPersonal ? (
                 <>
                   <a
-                    href="/contact"
+                    href="/studio#contato"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-brand-500 text-white text-sm font-medium shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:from-violet-500 hover:to-brand-400 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
-                    Entrar em contato <ArrowRight size={15} />
+                    {tr.hero.personal_cta_primary} <ArrowRight size={15} />
                   </a>
                   <a
-                    href="/projects"
+                    href="/studio#trabalhos"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-slate-300 text-sm font-medium hover:bg-white/[0.05] hover:border-white/25 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
-                    Ver projetos
+                    {tr.hero.personal_cta_secondary}
                   </a>
                 </>
               ) : (
                 <>
                   <a
-                    href="/contact"
+                    href="/studio#contato"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-brand-500 text-white text-sm font-medium shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:from-violet-500 hover:to-brand-400 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
-                    Iniciar um projeto <ArrowRight size={15} />
+                    {tr.hero.studio_cta_primary} <ArrowRight size={15} />
                   </a>
                   <a
-                    href="/projects"
+                    href="/studio#trabalhos"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-slate-300 text-sm font-medium hover:bg-white/[0.05] hover:border-white/25 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
-                    Ver trabalhos
+                    {tr.hero.studio_cta_secondary}
                   </a>
                 </>
               )}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { works, type WorkItem } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 // ─── Mockup SVGs ──────────────────────────────────────────────────────────────
@@ -382,6 +383,7 @@ export function Work() {
   const [active, setActive] = useState<string>(works[0].id);
   const item = works.find((w) => w.id === active)!;
   const isPhone = ["fintech", "govtech", "logistics", "accessibility"].includes(item.mockupType);
+  const { tr } = useLang();
 
   return (
     <section id="trabalhos" className="py-24 relative overflow-hidden">
@@ -391,10 +393,10 @@ export function Work() {
 
       <div className="max-w-6xl mx-auto px-6">
         <SectionTitle
-          label="Trabalhos"
-          title="Alguns dos projetos"
-          highlight="que construí"
-          description="Apps mobile, sistemas web e produtos com IA — do concept ao deploy, em produção com usuários reais."
+          label={tr.work.label}
+          title={tr.work.title}
+          highlight={tr.work.highlight}
+          description={tr.work.description}
         />
 
         {/* Category tabs */}

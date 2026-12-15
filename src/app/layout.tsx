@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LangProvider } from "@/lib/i18n";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -79,7 +80,9 @@ export default function RootLayout({
     <html lang="pt-BR" className={inter.variable}>
       <body className="min-h-screen">
         <JsonLd />
-        {children}
+        <LangProvider>
+          {children}
+        </LangProvider>
         <Toaster
           position="bottom-right"
           toastOptions={{

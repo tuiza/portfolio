@@ -36,9 +36,9 @@ export function Footer() {
             <ul className="flex flex-col gap-2.5">
               {[
                 ["/studio", "Estúdio"],
-                ["/projects", "Projetos"],
+                ["/studio#trabalhos", "Projetos"],
                 ["/luiza", "Currículo"],
-                ["/contact", "Contato"],
+                ["/studio#contato", "Contato"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <a

@@ -5,6 +5,8 @@ import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
 import { Contact } from "@/components/sections/Contact";
+import { ContextBridge } from "@/components/ui/ContextBridge";
+import { HashScroll } from "@/components/ui/HashScroll";
 
 export const metadata: Metadata = {
   title: "Tuiza Studio — Desenvolvimento Mobile, Web & IA",
@@ -47,10 +49,12 @@ export default function StudioPage() {
     <>
       <Navbar />
       <main>
+        <HashScroll />
         <Hero variant="studio" />
         <Services />
         <Work />
         <Contact />
+        <ContextBridge variant="to-personal" />
       </main>
       <Footer />
     </>

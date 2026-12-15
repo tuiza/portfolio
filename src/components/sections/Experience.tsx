@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
-import { experiences } from "@/lib/data";
+import { experiences, education, awards, languages } from "@/lib/data";
 import { Badge } from "@/components/ui/Badge";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { useLang } from "@/lib/i18n";
 
 export function Experience() {
+  const { tr } = useLang();
   return (
     <section id="experiencias" className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -16,10 +18,10 @@ export function Experience() {
 
       <div className="max-w-6xl mx-auto px-6">
         <SectionTitle
-          label="Experiência"
-          title="Trajetória"
-          highlight="profissional"
-          description="Mais de 5 anos construindo produtos digitais em fintechs, govtech e startups."
+          label={tr.experience.label}
+          title={tr.experience.title}
+          highlight={tr.experience.highlight}
+          description={tr.experience.description}
         />
 
         <div className="mt-14 relative">
@@ -114,6 +116,78 @@ export function Experience() {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* Bottom row: Education + Awards + Languages */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-5 gap-5">
+          {/* Education */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-2 rounded-2xl border border-white/8 bg-white/[0.025] p-6"
+          >
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-5">{tr.experience.education}</p>
+            <div className="flex flex-col gap-0">
+              {education.map((edu, i) => (
+                <div key={i} className="flex gap-4 pb-5 last:pb-0">
+                  <div className="flex flex-col items-center pt-1">
+                    <div className="w-2 h-2 rounded-full bg-violet-500 flex-shrink-0" />
+                    {i < education.length - 1 && (
+                      <div className="w-px flex-1 bg-white/8 my-1" />
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-200">{edu.field}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{edu.institution}</p>
+                    <p className="text-xs text-slate-600 mt-0.5">{edu.period}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Awards + Languages */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-3 flex flex-col gap-5"
+          >
+            {/* Awards */}
+            <div className="rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-6">
+              <p className="text-xs font-semibold text-amber-500/70 uppercase tracking-wider mb-4">{tr.experience.awards}</p>
+              <div className="flex flex-col gap-4">
+                {awards.map((award) => (
+                  <div key={award.title} className="flex items-start gap-3">
+                    <span className="text-xl mt-0.5">{award.emoji}</span>
+                    <div>
+                      <p className="text-sm font-medium text-slate-200">{award.title}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">{award.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Languages */}
+            <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-6">
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">{tr.experience.languages}</p>
+              <div className="flex gap-6 flex-wrap">
+                {languages.map((lang) => (
+                  <div key={lang.name} className="flex items-center gap-2">
+                    <span className="text-xl">{lang.flag}</span>
+                    <div>
+                      <p className="text-sm font-medium text-slate-200">{lang.name}</p>
+                      <p className="text-xs text-slate-500">{lang.level}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

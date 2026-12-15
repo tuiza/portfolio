@@ -16,7 +16,7 @@ const skills = [
   "Software Architecture",
 ];
 
-export function About() {
+export function About({ variant }: { variant?: "cv" }) {
   const [openExp, setOpenExp] = useState<number | null>(null);
 
   return (
@@ -26,44 +26,50 @@ export function About() {
       </div>
 
       <div className="max-w-6xl mx-auto px-6">
-        <SectionTitle
-          label="About the Founder"
-          title="Luiza Marlene"
-          highlight="Oliveira Dias"
-          description="Software Engineer · Founder of Tuiza Studio"
-        />
+        {variant !== "cv" && (
+          <SectionTitle
+            label="About the Founder"
+            title="Luiza Marlene"
+            highlight="Oliveira Dias"
+            description="Software Engineer · Founder of Tuiza Studio"
+          />
+        )}
 
         {/* Bio + Role summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-10 rounded-2xl border border-white/8 bg-white/[0.025] p-7"
-        >
-          <p className="text-slate-300 leading-[1.85] text-[15px]">{personalInfo.bio}</p>
-        </motion.div>
+        {variant !== "cv" && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-10 rounded-2xl border border-white/8 bg-white/[0.025] p-7"
+          >
+            <p className="text-slate-300 leading-[1.85] text-[15px]">{personalInfo.bio}</p>
+          </motion.div>
+        )}
 
         {/* Skills */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-5 rounded-2xl border border-white/8 bg-white/[0.025] p-6"
-        >
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Especialidades</p>
-          <div className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-3 py-1.5 rounded-full text-xs font-medium bg-violet-500/10 border border-violet-500/20 text-violet-300"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </motion.div>
+        {variant !== "cv" && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-5 rounded-2xl border border-white/8 bg-white/[0.025] p-6"
+          >
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Especialidades</p>
+            <div className="flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-violet-500/10 border border-violet-500/20 text-violet-300"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        )}
 
         {/* Experience */}
         <motion.div
@@ -71,7 +77,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-5 rounded-2xl border border-white/8 bg-white/[0.025] p-6"
+          className={`${variant === "cv" ? "mt-0" : "mt-5"} rounded-2xl border border-white/8 bg-white/[0.025] p-6`}
         >
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-5">
             Experiência Profissional

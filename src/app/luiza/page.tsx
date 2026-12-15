@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
+import { HashScroll } from "@/components/ui/HashScroll";
+import { Experience } from "@/components/sections/Experience";
+import { Contact } from "@/components/sections/Contact";
+import { ContextBridge } from "@/components/ui/ContextBridge";
+import { Work } from "@/components/sections/Work";
 
 export const metadata: Metadata = {
   title: "Luiza Marlene Oliveira Dias — Portfólio & Currículo",
@@ -45,8 +49,12 @@ export default function LuizaPage() {
     <>
       <Navbar />
       <main>
+        <HashScroll />
         <Hero variant="personal" />
-        <About />
+        <Work />
+        <Experience />
+        <Contact />
+        <ContextBridge variant="to-studio" />
       </main>
       <Footer />
     </>

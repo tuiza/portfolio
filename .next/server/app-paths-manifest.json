@@ -1,7 +1,8 @@
 {
+  "/page": "app/page.js",
   "/studio/page": "app/studio/page.js",
   "/projects/page": "app/projects/page.js",
   "/luiza/page": "app/luiza/page.js",
   "/contact/page": "app/contact/page.js",
-  "/page": "app/page.js"
+  "/_not-found/page": "app/_not-found/page.js"
 }

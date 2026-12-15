@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { services } from "@/lib/data";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { useLang } from "@/lib/i18n";
 
 const iconMap: Record<string, React.ReactNode> = {
   smartphone: <Smartphone size={20} />,
@@ -31,6 +32,7 @@ const palette = [
 ];
 
 export function Services() {
+  const { tr } = useLang();
   return (
     <section id="servicos" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -39,10 +41,10 @@ export function Services() {
 
       <div className="max-w-6xl mx-auto px-6">
         <SectionTitle
-          label="Serviços"
-          title="O que posso"
-          highlight="fazer por você"
-          description="Se você tem um projeto mobile, um problema técnico ou um prazo curto — me conta."
+          label={tr.services.label}
+          title={tr.services.title}
+          highlight={tr.services.highlight}
+          description={tr.services.description}
         />
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -89,7 +91,7 @@ export function Services() {
             href="/contact"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-brand-500 text-white text-sm font-medium shadow-lg shadow-violet-500/25 hover:from-violet-500 hover:to-brand-400 hover:scale-[1.03] active:scale-[0.98] transition-all"
           >
-            Falar sobre um projeto →
+            {tr.services.cta}
           </a>
         </motion.div>
       </div>
