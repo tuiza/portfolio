@@ -452,16 +452,13 @@ export function useLocalizedData() {
   };
 }
 
-export type Translations = {
-  [K in keyof typeof t.pt]: {
-    [P in keyof typeof t.pt[K]]:
-      typeof t.pt[K][P] extends object
-        ? {
-            [Q in keyof typeof t.pt[K][P]]: string;
-          }
-        : string;
-  };
-};
+type Widen<T> =
+  T extends string ? string :
+  T extends readonly string[] ? string[] :
+  T extends object ? { [K in keyof T]: Widen<T[K]> } :
+  T;
+
+export type Translations = Widen<typeof t.pt>;
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
