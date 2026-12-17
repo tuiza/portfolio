@@ -452,7 +452,16 @@ export function useLocalizedData() {
   };
 }
 
-export type Translations = typeof t.pt;
+export type Translations = {
+  [K in keyof typeof t.pt]: {
+    [P in keyof typeof t.pt[K]]:
+      typeof t.pt[K][P] extends object
+        ? {
+            [Q in keyof typeof t.pt[K][P]]: string;
+          }
+        : string;
+  };
+};
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
