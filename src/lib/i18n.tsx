@@ -454,9 +454,11 @@ export function useLocalizedData() {
 
 type Widen<T> =
   T extends string ? string :
-  T extends readonly string[] ? string[] :
-  T extends object ? { [K in keyof T]: Widen<T[K]> } :
-  T;
+  T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : T extends object
+      ? { [K in keyof T]: Widen<T[K]> }
+      : T;
 
 export type Translations = Widen<typeof t.pt>;
 
