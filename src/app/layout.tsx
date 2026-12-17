@@ -13,46 +13,46 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://tuiza.dev"),
   title: {
-    default: "Tuiza Studio — Mobile, Web & IA · Luiza Marlene",
-    template: "%s | Tuiza Studio",
+    default: "Luiza Marlene Oliveira Dias — Portfólio & Currículo",
+    template: "%s | Luiza Marlene",
   },
   description:
-    "Tuiza Studio é um estúdio independente de desenvolvimento de software liderado por Luiza Marlene Oliveira Dias. Apps mobile (React Native & Android), produtos web e soluções com IA.",
+    "Luiza Marlene Oliveira Dias, Software Engineer especializada em React Native, Android e Web. Experiência na Nomad, MB Labs, Gasola e UFPA. Baseada em Belém, Pará.",
   keywords: [
-    "Tuiza Studio",
-    "Luiza Marlene",
     "Luiza Marlene Oliveira Dias",
-    "React Native developer Brazil",
+    "Luiza Marlene desenvolvedora",
+    "React Native developer",
     "desenvolvedora mobile Belém",
-    "React Native freelancer",
-    "software engineer freelance",
-    "mobile developer Brazil",
-    "AI products",
+    "Android developer",
+    "software engineer portfólio",
+    "currículo desenvolvedora",
+    "Nomad fintech developer",
+    "MB Labs developer",
     "tuiza.dev",
   ],
-  authors: [{ name: "Luiza Marlene Oliveira Dias", url: "https://tuiza.dev/luiza" }],
+  authors: [{ name: "Luiza Marlene Oliveira Dias", url: "https://tuiza.dev" }],
   creator: "Luiza Marlene Oliveira Dias",
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "pt_BR",
     url: "https://tuiza.dev",
-    title: "Tuiza Studio — Mobile, Web & IA · Luiza Marlene",
+    title: "Luiza Marlene Oliveira Dias — Software Engineer",
     description:
-      "Estúdio independente de software. Apps mobile, produtos web e soluções com IA.",
-    siteName: "Tuiza Studio",
+      "Portfólio pessoal e currículo. Mais de 5 anos em mobile, web e IA — Nomad, MB Labs, Gasola e pesquisa de acessibilidade.",
+    siteName: "Luiza Marlene",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Tuiza Studio — Luiza Marlene Oliveira Dias",
+        alt: "Luiza Marlene Oliveira Dias — Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tuiza Studio · Luiza Marlene",
-    description: "Mobile, Web & AI-powered digital products.",
+    title: "Luiza Marlene Oliveira Dias",
+    description: "Software Engineer — React Native, Android & Web.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://tuiza.dev",
+    canonical: "https://tuiza.dev/luiza",
   },
 };
 

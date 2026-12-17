@@ -3,11 +3,14 @@
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { personalInfo, studio } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
+import { usePathname } from "next/navigation";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { tr } = useLang();
   const f = tr.footer;
+  const pathname = usePathname();
+  const isPersonal = pathname === "/luiza" || pathname === "/";
 
   return (
     <footer className="border-t border-white/[0.07] bg-[#07070e]">
@@ -18,17 +21,21 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-brand-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-violet-500/20">
-                T
+                {isPersonal ? "L" : "T"}
               </div>
               <div>
-                <p className="text-white font-semibold text-sm">{studio.name}</p>
+                <p className="text-white font-semibold text-sm">
+                  {isPersonal ? personalInfo.shortName : studio.name}
+                </p>
                 <p className="text-slate-600 text-xs">{studio.domain}</p>
               </div>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed max-w-xs">
-              {studio.slogan}
+              {isPersonal ? personalInfo.tagline : studio.slogan}
             </p>
-            <p className="text-slate-600 text-xs">{personalInfo.name}</p>
+            {isPersonal && (
+              <p className="text-slate-600 text-xs">{personalInfo.name}</p>
+            )}
             <div className="flex items-center gap-1.5 text-slate-600 text-xs">
               <MapPin size={12} />
               <span>Belém, Pará, Brasil</span>
@@ -39,12 +46,18 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{f.nav_title}</h3>
             <ul className="flex flex-col gap-2.5">
-              {[
-                ["/studio", f.links.studio],
-                ["/studio#trabalhos", f.links.projects],
-                ["/luiza", f.links.curriculum],
-                ["/studio#contato", f.links.contact],
-              ].map(([href, label]) => (
+              {(isPersonal
+                ? [
+                    ["/#trabalhos", f.links.projects],
+                    ["/#contato", f.links.contact],
+                    ["/studio", f.links.studio],
+                  ]
+                : [
+                    ["/studio#trabalhos", f.links.projects],
+                    ["/studio#contato", f.links.contact],
+                    ["/luiza", f.links.curriculum],
+                  ]
+              ).map(([href, label]) => (
                 <li key={href}>
                   <a
                     href={href}
@@ -98,10 +111,10 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-slate-700 text-xs">
-            © {year} Tuiza Studio. {f.rights}
+            © {year} {isPersonal ? personalInfo.shortName : "Tuiza Studio"}. {f.rights}
           </p>
           <p className="text-slate-700 text-xs">
-            Luiza Marlene Oliveira Dias · Founder & Software Engineer
+            Luiza Marlene Oliveira Dias · {isPersonal ? "Software Engineer" : "Founder & Software Engineer"}
           </p>
         </div>
       </div>

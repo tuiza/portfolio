@@ -201,6 +201,7 @@ export const experiences = [
   {
     id: 2,
     company: "AUREA PHIGITAL",
+    companyUrl: "https://www.aureaphygital.com/",
     role: "React Native Developer Pleno",
     period: "Mar 2024 – Fev 2025",
     type: "Belém, PA",
@@ -256,6 +257,7 @@ export const experiences = [
   {
     id: 4,
     company: "Gasola",
+    companyUrl: "https://tnspay.com.br/tns-pay-combustivel",
     role: "Full Stack Developer",
     period: "Ago 2021 – Jan 2023",
     type: "Remoto",
@@ -283,6 +285,7 @@ export const experiences = [
   {
     id: 5,
     company: "UFPA — LABVIS",
+    companyUrl: "https://labvis.ufpa.br/",
     role: "Estagiária de Desenvolvimento",
     period: "Nov 2020 – Dez 2021",
     type: "Belém, PA",

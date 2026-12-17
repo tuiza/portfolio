@@ -104,24 +104,28 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
               )}
             </motion.div>
 
-            {/* Slogan / bio */}
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.13 }}
-              className="text-slate-300 text-xl font-light leading-snug max-w-lg"
-            >
-              {isPersonal ? personalInfo.tagline : studio.slogan}
-            </motion.p>
+            {/* Slogan / bio — studio only */}
+            {!isPersonal && (
+              <>
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.13 }}
+                  className="text-slate-300 text-xl font-light leading-snug max-w-lg"
+                >
+                  {studio.slogan}
+                </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.19 }}
-              className="text-slate-500 text-sm leading-relaxed max-w-md"
-            >
-              {isPersonal ? personalInfo.bio.slice(0, 180) + "…" : studio.description}
-            </motion.p>
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.19 }}
+                  className="text-slate-500 text-sm leading-relaxed max-w-md"
+                >
+                  {studio.description}
+                </motion.p>
+              </>
+            )}
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -143,13 +147,13 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
               {isPersonal ? (
                 <>
                   <a
-                    href="/studio#contato"
+                    href="#contato"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-brand-500 text-white text-sm font-medium shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:from-violet-500 hover:to-brand-400 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
                     {tr.hero.personal_cta_primary} <ArrowRight size={15} />
                   </a>
                   <a
-                    href="/studio#trabalhos"
+                    href="#trabalhos"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-slate-300 text-sm font-medium hover:bg-white/[0.05] hover:border-white/25 hover:scale-[1.03] active:scale-[0.97] transition-all"
                   >
                     {tr.hero.personal_cta_secondary}
@@ -194,14 +198,15 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
             </motion.div>
           </div>
 
-          {/* Right — Studio card */}
+          {/* Right — Studio card (studio page only) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             className="flex flex-col gap-4"
           >
-            {/* Main card */}
+            {/* Main card — studio only */}
+            {!isPersonal && (
             <div className="relative rounded-2xl border border-white/10 bg-[#0d0d1b]/90 backdrop-blur-sm overflow-hidden">
               {/* Top bar */}
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
@@ -241,6 +246,7 @@ export function Hero({ variant = "personal" }: { variant?: HeroVariant }) {
                 ))}
               </div>
             </div>
+            )}
 
             {/* What I offer */}
             <div className="rounded-2xl border border-white/10 bg-[#0d0d1b]/90 backdrop-blur-sm divide-y divide-white/[0.06]">

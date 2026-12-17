@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/Hero";
 import { HashScroll } from "@/components/ui/HashScroll";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
-import { ContextBridge } from "@/components/ui/ContextBridge";
 import { Work } from "@/components/sections/Work";
 
 export const metadata: Metadata = {
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     locale: "pt_BR",
-    url: "https://tuiza.dev/luiza",
+    url: "https://tuiza.dev",
     title: "Luiza Marlene Oliveira Dias — Software Engineer",
     description:
       "Portfólio pessoal e currículo. Mais de 5 anos em mobile, web e IA — Nomad, MB Labs, Gasola e pesquisa de acessibilidade.",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://tuiza.dev/luiza",
+    canonical: "https://tuiza.dev",
   },
 };
 
@@ -54,7 +53,6 @@ export default function LuizaPage() {
         <Work />
         <Experience />
         <Contact />
-        <ContextBridge variant="to-studio" />
       </main>
       <Footer />
     </>

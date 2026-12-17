@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { works, type WorkItem } from "@/lib/data";
-import { useLang } from "@/lib/i18n";
+import { type WorkItem } from "@/lib/data";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 // ─── Mockup SVGs ──────────────────────────────────────────────────────────────
@@ -341,15 +341,7 @@ function MockupAI({ color }: { color: string }) {
   );
 }
 
-// Label curta para os tabs de cada trabalho
-const tabLabels: Record<string, string> = {
-  fintech: "Finanças",
-  govtech: "Fiscalização",
-  logistics: "Logística",
-  accessibility: "Acessibilidade",
-  "ai-dashboard": "Dashboard IA",
-  "rn-migration": "RN Migration",
-};
+// Label curta para os tabs de cada trabalho — now handled by useLocalizedData workTabs
 
 function Mockup({ item }: { item: WorkItem }) {
   const { mockupType, accentColor } = item;
@@ -380,10 +372,11 @@ function Mockup({ item }: { item: WorkItem }) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function Work() {
+  const { tr } = useLang();
+  const { works, workTabs } = useLocalizedData();
   const [active, setActive] = useState<string>(works[0].id);
   const item = works.find((w) => w.id === active)!;
   const isPhone = ["fintech", "govtech", "logistics", "accessibility"].includes(item.mockupType);
-  const { tr } = useLang();
 
   return (
     <section id="trabalhos" className="py-24 relative overflow-hidden">
@@ -420,7 +413,7 @@ export function Work() {
                     }
               }
             >
-              {tabLabels[w.id] ?? w.title.split(" ").slice(0, 2).join(" ")}
+              {workTabs[w.id as keyof typeof workTabs] ?? w.title.split(" ").slice(0, 2).join(" ")}
             </button>
           ))}
         </div>

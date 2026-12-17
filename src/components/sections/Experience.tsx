@@ -2,13 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
-import { experiences, education, awards, languages } from "@/lib/data";
 import { Badge } from "@/components/ui/Badge";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { useLang } from "@/lib/i18n";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 
 export function Experience() {
   const { tr } = useLang();
+  const { experiences, awards, languages, education } = useLocalizedData();
   return (
     <section id="experiencias" className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -55,7 +55,7 @@ export function Experience() {
                           {exp.role}
                         </h3>
                         {exp.current && (
-                          <Badge variant="green">Atual</Badge>
+                          <Badge variant="green">{tr.projects.current}</Badge>
                         )}
                       </div>
                       <div className="flex items-center gap-2">

@@ -39,7 +39,7 @@ export function Navbar() {
     // "trabalhos" exists on both /studio and /luiza
     // "contato" also exists on both /studio and /luiza
     const existsOnCurrentPage =
-      pathname === "/studio" || pathname === "/luiza";
+      pathname === "/studio" || pathname === "/luiza" || pathname === "/";
 
     if (existsOnCurrentPage) {
       document.getElementById(link.scrollTo)?.scrollIntoView({ behavior: "smooth" });
@@ -68,13 +68,13 @@ export function Navbar() {
       >
         <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <a href="/studio" className="flex items-center gap-2.5 group">
+          <a href="/luiza" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-brand-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-violet-500/25">
-              {pathname === "/luiza" ? "L" : "T"}
+              {pathname === "/studio" ? "T" : "L"}
             </div>
             <div className="hidden sm:flex flex-col leading-none">
               <span className="text-white font-semibold text-sm group-hover:text-violet-300 transition-colors">
-                {pathname === "/luiza" ? "Luiza Marlene" : "Tuiza Studio"}
+                {pathname === "/studio" ? "Tuiza Studio" : "Luiza Marlene"}
               </span>
               <span className="text-slate-600 text-[10px]">tuiza.dev</span>
             </div>

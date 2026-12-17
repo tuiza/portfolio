@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Lightbulb, Wrench, TrendingUp } from "lucide-react";
-import { experiences } from "@/lib/data";
 import { Badge } from "@/components/ui/Badge";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 
 // SVG mockups de tela de app para cada tipo
 function AppMockup({ type, color }: { type: string; color: string }) {
@@ -214,6 +214,8 @@ function AppMockup({ type, color }: { type: string; color: string }) {
 
 export function Projects() {
   const [activeId, setActiveId] = useState<number>(1);
+  const { tr } = useLang();
+  const { experiences } = useLocalizedData();
   const active = experiences.find((e) => e.id === activeId)!;
 
   return (
@@ -225,10 +227,10 @@ export function Projects() {
 
       <div className="max-w-6xl mx-auto px-6">
         <SectionTitle
-          label="Projetos & Casos"
-          title="O que eu já"
-          highlight="resolvi"
-          description="Cada empresa foi um problema diferente. Aqui o contexto real, o desafio técnico e o que foi feito."
+          label={tr.projects.label}
+          title={tr.projects.title}
+          highlight={tr.projects.highlight}
+          description={tr.projects.description}
         />
 
         <div className="mt-14 flex flex-col lg:flex-row gap-6">
@@ -288,7 +290,7 @@ export function Projects() {
                       >
                         {active.sector}
                       </span>
-                      {active.current && <Badge variant="green">Atual</Badge>}
+                      {active.current && <Badge variant="green">{tr.projects.current}</Badge>}
                     </div>
                     <h3 className="text-xl font-bold text-white mt-2">{active.company}</h3>
                     <p className="text-sm text-slate-400">{active.role} · {active.period}</p>
@@ -300,7 +302,7 @@ export function Projects() {
                   <div className="rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden">
                     <div className="px-5 py-3 border-b border-white/8 flex items-center gap-2">
                       <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        Estudo de caso
+                        {tr.projects.caseStudy}
                       </span>
                     </div>
                     <div className="flex flex-col divide-y divide-white/5">
@@ -312,7 +314,7 @@ export function Projects() {
                           <Lightbulb size={13} style={{ color: active.color }} />
                         </div>
                         <div>
-                          <p className="text-xs font-semibold text-slate-400 mb-1">O problema</p>
+                          <p className="text-xs font-semibold text-slate-400 mb-1">{tr.projects.challenge}</p>
                           <p className="text-sm text-slate-300 leading-relaxed">
                             {active.caseStudy.challenge}
                           </p>
@@ -326,7 +328,7 @@ export function Projects() {
                           <Wrench size={13} style={{ color: active.color }} />
                         </div>
                         <div>
-                          <p className="text-xs font-semibold text-slate-400 mb-1">A solução</p>
+                          <p className="text-xs font-semibold text-slate-400 mb-1">{tr.projects.solution}</p>
                           <p className="text-sm text-slate-300 leading-relaxed">
                             {active.caseStudy.solution}
                           </p>
@@ -340,7 +342,7 @@ export function Projects() {
                           <TrendingUp size={13} style={{ color: active.color }} />
                         </div>
                         <div>
-                          <p className="text-xs font-semibold text-slate-400 mb-1">O resultado</p>
+                          <p className="text-xs font-semibold text-slate-400 mb-1">{tr.projects.result}</p>
                           <p className="text-sm text-slate-300 leading-relaxed">
                             {active.caseStudy.result}
                           </p>
